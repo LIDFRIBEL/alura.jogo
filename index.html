@@ -1,0 +1,140 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aventura Point and Click</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#222;
+    color:white;
+    text-align:center;
+    margin:0;
+    padding:30px;
+}
+
+#jogo{
+    max-width:700px;
+    margin:auto;
+    background:#333;
+    padding:20px;
+    border-radius:10px;
+}
+
+button{
+    margin:8px;
+    padding:12px 22px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    background:#4CAF50;
+    color:white;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+#acoes{
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="jogo">
+
+<h1>🏰 Aventura Point and Click</h1>
+
+<p id="texto">
+Você está diante de um castelo abandonado. A porta está trancada.
+</p>
+
+<div id="acoes">
+
+<button onclick="examinarPorta()">🚪 Examinar Porta</button>
+
+<button onclick="examinarJanela()">🪟 Examinar Janela</button>
+
+<button onclick="procurarChave()">🔍 Procurar Chave</button>
+
+</div>
+
+</div>
+
+<script>
+
+let temChave = false;
+
+function examinarPorta(){
+
+    if(temChave){
+        document.getElementById("texto").innerHTML =
+        "Você usa a chave e abre a porta. Dentro há um baú misterioso.";
+
+        document.getElementById("acoes").innerHTML = `
+            <button onclick="abrirBau()">📦 Abrir Baú</button>
+            <button onclick="fugir()">🏃 Ir embora</button>
+        `;
+    }else{
+        document.getElementById("texto").innerHTML =
+        "A porta está trancada. Talvez exista uma chave por perto.";
+    }
+
+}
+
+function examinarJanela(){
+
+    document.getElementById("texto").innerHTML =
+    "A janela está quebrada. Você vê uma sala escura, mas não consegue entrar por ela.";
+
+}
+
+function procurarChave(){
+
+    if(!temChave){
+
+        temChave = true;
+
+        document.getElementById("texto").innerHTML =
+        "Você encontrou uma chave enferrujada escondida sob uma pedra.";
+
+    }else{
+
+        document.getElementById("texto").innerHTML =
+        "Você já pegou a chave.";
+
+    }
+
+}
+
+function abrirBau(){
+
+    document.getElementById("texto").innerHTML =
+    "🎉 Parabéns! Dentro do baú existe um tesouro. Você venceu a aventura!";
+
+    document.getElementById("acoes").innerHTML =
+    `<button onclick="location.reload()">Jogar Novamente</button>`;
+
+}
+
+function fugir(){
+
+    document.getElementById("texto").innerHTML =
+    "Você decidiu abandonar o castelo. Fim de jogo.";
+
+    document.getElementById("acoes").innerHTML =
+    `<button onclick="location.reload()">Tentar Novamente</button>`;
+
+}
+
+</script>
+
+</body>
+</html>
+```
